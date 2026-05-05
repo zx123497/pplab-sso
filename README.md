@@ -86,3 +86,4 @@ npx keycloakify initialize-email-theme
 
 - MUI design authored/contributed by https://jk-powered.de (jk-powered.de).
 - Built with: https://keycloakify.dev
+# pplab-sso
