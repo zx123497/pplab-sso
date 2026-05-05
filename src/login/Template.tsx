@@ -10,7 +10,8 @@ import type { KcContext } from "./KcContext";
 import { Alert } from "@mui/material";
 import { LocaleMenu } from "./helper-components/LocaleMenu.tsx";
 import LinearProgress from "@mui/material/LinearProgress";
-
+import logoPngUrl from "./assets/icon.png";
+import logotextPngUrl from "./assets/logo.png";
 export default function Template(props: TemplateProps<KcContext, I18n>) {
     const {
         displayInfo = false,
@@ -76,8 +77,21 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
     return (
         <div className={kcClsx("kcLoginClass")}>
             <div id="kc-header" className={kcClsx("kcHeaderClass")}>
-                <div id="kc-header-wrapper" className={kcClsx("kcHeaderWrapperClass")} style={{ position: "relative" }}>
-                    {msg("loginTitleHtml", realm.displayNameHtml)}
+                <div
+                    id="kc-header-wrapper"
+                    className={kcClsx("kcHeaderWrapperClass")}
+                    style={{
+                        position: "relative",
+                        display: "flex",
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 16,
+                        color: "var(--kc-inactive)"
+                    }}
+                >
+                    <img src={logoPngUrl} alt="PPCloak" style={{ height: 100 }} />
+                    <img src={logotextPngUrl} alt="PPCloak" style={{ height: 100 }} />
                     <LinearProgress
                         id="jk-loading"
                         sx={{
@@ -90,7 +104,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                             zIndex: 1400,
                             pointerEvents: "none",
                             bgcolor: "transparent",
-                            "&.MuiLinearProgress-root": { height: 4 },
+                            "&.MuiLinearProgress-root": { height: 4 }
                         }}
                     />
                 </div>
@@ -133,11 +147,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                     <div id="kc-content-wrapper">
                         {/* App-initiated actions should not see warning messages about the need to complete the action during login. */}
                         {displayMessage && message !== undefined && (message.type !== "warning" || !isAppInitiatedAction) && (
-                            <Alert
-                                severity={message.type}
-                                variant="outlined"
-                                className={"kcAlertClass"}
-                            >
+                            <Alert severity={message.type} variant="outlined" className={"kcAlertClass"}>
                                 <span
                                     className={kcClsx("kcAlertTitleClass")}
                                     dangerouslySetInnerHTML={{
@@ -175,11 +185,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                     </div>
                     {enabledLanguages.length > 1 && (
                         <div className={kcClsx("kcLocaleMainClass")} id="kc-locale">
-                            <LocaleMenu
-                                enabledLanguages={enabledLanguages}
-                                currentLanguage={currentLanguage}
-                                msgStr={msgStr}
-                            />
+                            <LocaleMenu enabledLanguages={enabledLanguages} currentLanguage={currentLanguage} msgStr={msgStr} />
                         </div>
                     )}
                 </div>

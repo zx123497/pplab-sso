@@ -1,6 +1,6 @@
 :root {
   /* Primary color hook (used optionally by your CSS); change here or via MUI theme */
-  --kc-primary: #219b00;
+  --kc-primary: #34cceb;
   --kc-disbaled: #6b6b6b;
   --kc-disbaled-1: #3f3f3f;
   --kc-inactive: #8e918f;
@@ -61,6 +61,9 @@
   display: block;
 }
 
+body.kcBodyClass {
+  background: url(./assets/keykloakbg.jpg) center/cover no-repeat fixed;
+}
 /* Overall login page container */
 .kcLoginClass {
   min-height: 100vh;
